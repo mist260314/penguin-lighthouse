@@ -24,6 +24,12 @@ square shape, copies the picture byte for byte into
 against the source so the judged frame is exactly the shipped
 frame, every run.
 
+Delivery is deliberately paranoid: besides the signature and
+size gates, the program checks that the first PNG chunk is
+IHDR and that the stream ends with IEND, so a truncated copy
+of the night-shift penguin fails loudly instead of being
+judged as a half-finished picture.
+
 ## Run it
 
 ```sh
